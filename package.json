@@ -1,0 +1,39 @@
+{
+  "name": "virtual-ai-conference-simulator",
+  "version": "0.1.0",
+  "description": "A browser-based 3D AI conference simulator with autonomous local or remote LLM agents.",
+  "license": "MIT",
+  "author": "Harish Kotra",
+  "homepage": "https://dailybuild.xyz",
+  "keywords": [
+    "ai-agents",
+    "threejs",
+    "react-three-fiber",
+    "local-llm",
+    "simulation",
+    "multi-agent"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.181.2",
+    "three-mesh-bvh": "^0.9.3",
+    "trystero": "^0.25.0",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.2.4"
+  }
+}
