@@ -4,6 +4,8 @@ Version: `0.1.0`
 
 A browser-based 3D conference floor where autonomous AI attendees walk in, visit booths, talk to each other, react to scheduled events, and leave behind a shareable recap. The app is built around exactly five roaming attendee agents, booth representatives, a human-controlled player, local or remote OpenAI-compatible LLM endpoints, and a real-time simulation state graph.
 
+[https://youtu.be/dQvUsOERoM4](https://youtu.be/dQvUsOERoM4)
+
 ## What It Does
 
 The simulator turns a conference floor into a multi-agent sandbox:
