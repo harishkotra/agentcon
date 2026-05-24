@@ -30,6 +30,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Trystero peer sync for lightweight multiplayer state sharing.
 - Tailwind settings drawer for configuring attendees and booth reps.
 - OSS documentation, contribution guide, license, and social launch copy.
+- Minimize and restore controls for the major on-screen overlays.
 
 ### Documentation
 

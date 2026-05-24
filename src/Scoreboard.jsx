@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { rankBoothMetrics } from './boothMetrics.js';
 import { getModelDramaRows } from './modelPersonas.js';
+import { MinimizeButton, RestorePanelButton } from './OverlayControls.jsx';
 import { useConferenceStore } from './store.js';
 
 function formatDwell(ms) {
@@ -8,6 +10,7 @@ function formatDwell(ms) {
 }
 
 export default function Scoreboard() {
+  const [minimized, setMinimized] = useState(false);
   const agents = useConferenceStore((state) => state.agents);
   const boothReps = useConferenceStore((state) => state.boothReps);
   const booths = useConferenceStore((state) => state.booths);
@@ -19,14 +22,28 @@ export default function Scoreboard() {
   const modelRows = getModelDramaRows([...agents, ...boothReps], socialGraph, chatHistories);
   const leader = rankedBooths[0];
 
+  if (minimized) {
+    return (
+      <RestorePanelButton
+        className="bottom-4 right-4"
+        label="Leaderboard"
+        detail={leader ? `${leader.name} leads with ${leader.score}` : 'No leader yet'}
+        onClick={() => setMinimized(false)}
+      />
+    );
+  }
+
   return (
     <section className="fixed bottom-4 right-4 z-20 w-[min(380px,calc(100vw-32px))] rounded-md border border-slate-700 bg-slate-950/88 shadow-xl backdrop-blur">
       <div className="border-b border-slate-700 px-3 py-2">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-300">Booth Leaderboard</h2>
-          <span className="truncate text-xs font-semibold text-amber-200">
-            {leader ? `${leader.name} leads` : 'No leader yet'}
-          </span>
+          <div className="flex min-w-0 shrink-0 items-center gap-2">
+            <span className="truncate text-xs font-semibold text-amber-200">
+              {leader ? `${leader.name} leads` : 'No leader yet'}
+            </span>
+            <MinimizeButton onClick={() => setMinimized(true)} />
+          </div>
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import AgentSettings from './AgentSettings.jsx';
 import ConferenceDirector from './ConferenceDirector.jsx';
 import ConferenceMap from './ConferenceMap.jsx';
 import HighlightReel from './HighlightReel.jsx';
+import { MinimizeButton, RestorePanelButton } from './OverlayControls.jsx';
 import Scoreboard from './Scoreboard.jsx';
 import { summarizeAgentSocialMemory } from './socialGraph.js';
 import { getModelPersona } from './modelPersonas.js';
@@ -10,6 +11,7 @@ import { getTargetName, useConferenceStore } from './store.js';
 import { HEATMAP_TOPICS } from './topicHeatmap.js';
 
 function StatusPanel() {
+  const [minimized, setMinimized] = useState(false);
   const agents = useConferenceStore((state) => state.agents);
   const boothReps = useConferenceStore((state) => state.boothReps);
   const runtime = useConferenceStore((state) => state.agentRuntime);
@@ -17,13 +19,27 @@ function StatusPanel() {
   const selectAgent = useConferenceStore((state) => state.selectAgent);
   const selectedAgentId = useConferenceStore((state) => state.selectedAgentId);
 
+  if (minimized) {
+    return (
+      <RestorePanelButton
+        className="left-4 top-4"
+        label="Agents"
+        detail={`${agents.length} attendees / ${boothReps.length} reps`}
+        onClick={() => setMinimized(false)}
+      />
+    );
+  }
+
   return (
     <section className="fixed left-4 top-4 z-20 w-[min(390px,calc(100vw-120px))] rounded-md border border-slate-700 bg-slate-950/85 p-3 shadow-xl backdrop-blur">
       <div className="mb-2 flex items-center justify-between gap-3">
         <h1 className="truncate text-sm font-semibold text-white">Virtual AI Conference</h1>
-        <span className="shrink-0 rounded-md border border-slate-700 px-2 py-1 text-[11px] text-slate-300">
-          {network.connected ? `${network.peers} peers` : 'local'}
-        </span>
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="rounded-md border border-slate-700 px-2 py-1 text-[11px] text-slate-300">
+            {network.connected ? `${network.peers} peers` : 'local'}
+          </span>
+          <MinimizeButton onClick={() => setMinimized(true)} />
+        </div>
       </div>
       <div className="space-y-1.5">
         {agents.map((agent) => (
@@ -230,6 +246,7 @@ function AgentDetailPanel() {
 }
 
 function TranscriptPanel() {
+  const [minimized, setMinimized] = useState(false);
   const [draft, setDraft] = useState('');
   const player = useConferenceStore((state) => state.player);
   const activeConversations = useConferenceStore((state) => state.activeConversations);
@@ -260,12 +277,26 @@ function TranscriptPanel() {
     setDraft('');
   };
 
+  if (minimized) {
+    return (
+      <RestorePanelButton
+        className="bottom-4 left-4"
+        label={humanConversation ? 'Human Chat' : 'Transcript'}
+        detail={`${messages.length} recent messages`}
+        onClick={() => setMinimized(false)}
+      />
+    );
+  }
+
   return (
     <section className="fixed bottom-4 left-4 z-20 w-[min(420px,calc(100vw-32px))] rounded-md border border-slate-700 bg-slate-950/85 shadow-xl backdrop-blur">
       <div className="border-b border-slate-700 px-3 py-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-300">
-          {humanConversation ? 'Human Conversation' : 'Live Transcript'}
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-300">
+            {humanConversation ? 'Human Conversation' : 'Live Transcript'}
+          </h2>
+          <MinimizeButton onClick={() => setMinimized(true)} />
+        </div>
       </div>
       <div className="max-h-56 space-y-2 overflow-y-auto px-3 py-3">
         {messages.length ? (

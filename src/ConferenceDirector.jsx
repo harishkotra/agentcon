@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CHAOS_PRESETS, DIRECTOR_EVENTS, createChaosEventFromText } from './directorEvents.js';
+import { MinimizeButton, RestorePanelButton } from './OverlayControls.jsx';
 import { useConferenceStore } from './store.js';
 
 function formatCountdown(ms) {
@@ -7,6 +8,7 @@ function formatCountdown(ms) {
 }
 
 export default function ConferenceDirector() {
+  const [minimized, setMinimized] = useState(false);
   const [manualEventId, setManualEventId] = useState(DIRECTOR_EVENTS[0].id);
   const [chaosText, setChaosText] = useState('');
   const [now, setNow] = useState(Date.now());
@@ -40,6 +42,22 @@ export default function ConferenceDirector() {
     triggerDirectorEvent(event, 'chaos');
     setChaosText('');
   };
+  const statusText = activeEvent
+    ? activeEvent.title
+    : director.running
+      ? `Next event in ${formatCountdown(director.nextEventAt - now)}`
+      : 'Director paused';
+
+  if (minimized) {
+    return (
+      <RestorePanelButton
+        className="left-1/2 top-4 -translate-x-1/2"
+        label="Director"
+        detail={statusText}
+        onClick={() => setMinimized(false)}
+      />
+    );
+  }
 
   return (
     <section className="fixed left-1/2 top-4 z-20 w-[min(460px,calc(100vw-32px))] min-w-[320px] -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950/88 shadow-xl backdrop-blur">
@@ -50,20 +68,19 @@ export default function ConferenceDirector() {
               Conference Director
             </h2>
             <p className="mt-0.5 truncate text-xs text-cyan-200">
-              {activeEvent
-                ? activeEvent.title
-                : director.running
-                  ? `Next event in ${formatCountdown(director.nextEventAt - now)}`
-                  : 'Director paused'}
+              {statusText}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setDirectorRunning(!director.running)}
-            className="shrink-0 rounded-md border border-slate-600 px-2 py-1 text-xs text-slate-100 transition hover:border-slate-400"
-          >
-            {director.running ? 'Pause' : 'Run'}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDirectorRunning(!director.running)}
+              className="rounded-md border border-slate-600 px-2 py-1 text-xs text-slate-100 transition hover:border-slate-400"
+            >
+              {director.running ? 'Pause' : 'Run'}
+            </button>
+            <MinimizeButton onClick={() => setMinimized(true)} />
+          </div>
         </div>
       </div>
 
