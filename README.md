@@ -448,3 +448,18 @@ Movement is collision-aware, but dense layouts can still create tight routes. Up
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+#### Screenshots
+
+<img width="2031" height="1387" alt="agentcon-1" src="https://github.com/user-attachments/assets/046184d7-1feb-4eed-8b8d-fc20abdd92c5" />
+<img width="2031" height="1199" alt="agentcon-2" src="https://github.com/user-attachments/assets/16ffe50b-128c-42f2-9cf6-6ba6b52b64de" />
+<img width="2031" height="2699" alt="agentcon-3" src="https://github.com/user-attachments/assets/3ec74357-10a4-417b-831b-bf389ddd36b7" />
+<img width="2031" height="1199" alt="agentcon-4" src="https://github.com/user-attachments/assets/19d9913b-f217-454c-9945-0f1eda3c549e" />
+<img width="2031" height="1199" alt="agentcon-5" src="https://github.com/user-attachments/assets/64723cdb-1ea3-4f3b-9ba4-27a8cdfa3d2e" />
+<img width="2031" height="1199" alt="agentcon-6" src="https://github.com/user-attachments/assets/4fae251e-5f53-4741-94f7-822e739582ca" />
+<img width="2031" height="1199" alt="agentcon-7" src="https://github.com/user-attachments/assets/27d962ea-c828-4467-9e64-bff056f9942e" />
+<img width="2031" height="1199" alt="agentcon-8" src="https://github.com/user-attachments/assets/0328d714-0492-4955-8ed2-607f1076ffd9" />
+<img width="2031" height="1199" alt="agentcon-9" src="https://github.com/user-attachments/assets/ae087ebf-ac82-4202-be85-7ac40d91061d" />
+<img width="2031" height="1199" alt="agentcon-10" src="https://github.com/user-attachments/assets/562a2bf0-48ae-410a-9514-7937b0ccbe10" />
+<img width="2031" height="1199" alt="agentcon-11" src="https://github.com/user-attachments/assets/057bdf1f-c0d7-493b-804f-2c2095339a43" />
+<img width="2031" height="1211" alt="agentcon-12" src="https://github.com/user-attachments/assets/17704827-77a7-4c76-8e72-4bd10878d405" />
